@@ -30,7 +30,7 @@ def random_line(path):
                 picked = line
     file_path = picked.rstrip("\r\n").rsplit("|", 1)[0]
     stem, _ = ntpath.splitext(ntpath.basename(file_path))
-    return file_path, stem[:6]
+    return file_path[2:], stem[:6]
 
 @setu.handle()
 @scheduler.scheduled_job("cron", hour="5-22", minute=50, second=11, id="Setu please")
